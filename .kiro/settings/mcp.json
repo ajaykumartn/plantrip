@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "weather-service": {
+      "command": "python",
+      "args": ["-m", "mcp_servers.weather_server"],
+      "env": {
+        "OPENWEATHER_API_KEY": "${OPENWEATHER_API_KEY}",
+        "MCP_LOG_LEVEL": "INFO"
+      },
+      "disabled": false,
+      "autoApprove": ["get_weather", "get_forecast"],
+      "description": "Weather data service using OpenWeather API"
+    },
+    "flight-service": {
+      "command": "python",
+      "args": ["-m", "mcp_servers.flight_server"],
+      "env": {
+        "FLIGHT_API_KEY": "${FLIGHT_API_KEY}",
+        "MCP_LOG_LEVEL": "INFO"
+      },
+      "disabled": false,
+      "autoApprove": ["search_flights", "get_flight_details"],
+      "description": "Flight search and booking service"
+    },
+    "hotel-service": {
+      "command": "python",
+      "args": ["-m", "mcp_servers.hotel_server"],
+      "env": {
+        "HOTEL_API_KEY": "${HOTEL_API_KEY}",
+        "MCP_LOG_LEVEL": "INFO"
+      },
+      "disabled": false,
+      "autoApprove": ["search_hotels", "get_hotel_details"],
+      "description": "Hotel search and recommendation service"
+    },
+    "places-service": {
+      "command": "python",
+      "args": ["-m", "mcp_servers.places_server"],
+      "env": {
+        "GOOGLE_PLACES_API_KEY": "${GOOGLE_PLACES_API_KEY}",
+        "MCP_LOG_LEVEL": "INFO"
+      },
+      "disabled": false,
+      "autoApprove": ["search_places", "get_place_details"],
+      "description": "Tourist attractions and places of interest service"
+    },
+    "travel-planner": {
+      "command": "python",
+      "args": ["-m", "mcp_servers.travel_planner_server"],
+      "env": {
+        "GROQ_API_KEY": "${GROQ_API_KEY}",
+        "MCP_LOG_LEVEL": "INFO"
+      },
+      "disabled": false,
+      "autoApprove": ["plan_trip", "generate_itinerary", "get_cultural_info"],
+      "description": "AI-powered travel planning orchestrator"
+    }
+  }
+}
